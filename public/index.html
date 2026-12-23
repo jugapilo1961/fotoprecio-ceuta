@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>FotoPrecio Ceuta · Mejor precio, postventa y envío a Ceuta</title>
+    <meta
+      name="description"
+      content="Sube una foto o usa la cámara de tu móvil para comparar el precio real puesto en Ceuta (IVA/IPSI/DUA), la fiabilidad postventa y si la tienda envía a Ceuta."
+    />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand" id="brandLink">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>FotoPrecio</strong>
+            <span class="brand-chip">Ceuta</span>
+          </span>
+        </a>
+
+        <nav class="nav-tabs" aria-label="Navegación principal">
+          <button class="nav-tab active" data-view="search" type="button">Buscar</button>
+          <button class="nav-tab" data-view="stores" type="button">Tiendas Ceuta</button>
+        </nav>
+
+        <button class="icon-btn" id="openSettingsBtn" type="button" title="Ajustes de visión IA" aria-label="Ajustes de visión IA">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="container" id="top">
+      <!-- VISTA 1: BUSCADOR POR FOTO -->
+      <section class="view active" id="viewSearch">
+        <div class="hero">
+          <p class="eyebrow">Envíos · IPSI · Postventa segura</p>
+          <h1>Fotografía un producto y compra sin sorpresas en Ceuta</h1>
+          <p class="hero-sub">
+            Comparamos el <strong>precio real puesto en Ceuta</strong> (descuento de IVA, envío, IPSI y DUA),
+            la <strong>fiabilidad postventa</strong> de cada vendedor y si <strong>envían a 51001/51002</strong>.
+          </p>
+        </div>
+
+        <!-- Zona de captura / subida -->
+        <div class="capture-card" id="dropZone">
+          <div class="capture-actions">
+            <button class="btn btn-primary btn-lg" id="openCameraBtn" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+              Hacer foto con cámara
+            </button>
+
+            <label class="btn btn-secondary btn-lg" for="fileInput">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              Subir imagen
+            </label>
+          </div>
+
+          <!-- Inputs nativos: cámara trasera móvil y galería -->
+          <input id="cameraNativeInput" type="file" accept="image/*" capture="environment" hidden />
+          <input id="fileInput" type="file" accept="image/*" hidden />
+
+          <p class="capture-hint">
+            También puedes arrastrar una foto aquí, pegarla con <kbd>Ctrl+V</kbd> o fotografiar su código de barras.
+          </p>
+
+          <div class="quick-divider"><span>o prueba con un producto de ejemplo</span></div>
+          <div class="sample-pills" id="samplePills"></div>
+        </div>
+
+        <!-- Estado de análisis / confirmación del producto -->
+        <div class="analysis-card hidden" id="analysisCard">
+          <div class="analysis-grid">
+            <div class="preview-wrap" id="previewWrap">
+              <img id="previewImage" alt="Vista previa del producto" />
+              <div class="preview-placeholder hidden" id="previewPlaceholder"></div>
+              <button class="preview-clear" id="clearImageBtn" type="button" title="Cambiar foto">Cambiar</button>
+            </div>
+
+            <div class="analysis-form">
+              <div class="mode-row">
+                <span class="pill-badge" id="analysisModeBadge">Listo para comparar</span>
+                <span class="pill-subtle hidden" id="barcodeBadge"></span>
+              </div>
+
+              <p class="analysis-note" id="analysisNote"></p>
+              <div class="alert alert-warning hidden" id="visionErrorAlert"></div>
+
+              <form id="confirmProductForm" class="form-grid">
+                <label class="field field-full">
+                  <span>Producto (marca y modelo)</span>
+                  <input id="productNameInput" type="text" placeholder="Ej: Sony WH-1000XM5 o Cosori Freidora 5,5 L" required />
+                </label>
+
+                <label class="field">
+                  <span>Categoría</span>
+                  <select id="categorySelect"></select>
+                </label>
+
+                <label class="field">
+                  <span>Precio ref. en península (€ con IVA)</span>
+                  <input id="refPriceInput" type="number" min="5" max="20000" step="1" value="99" required />
+                </label>
+
+                <label class="field">
+                  <span>IPSI orientativo en Ceuta</span>
+                  <select id="ipsiSelect">
+                    <option value="">Automático según categoría</option>
+                    <option value="0.005">0,5% (libros / reducido)</option>
+                    <option value="0.04">4%</option>
+                    <option value="0.06">6% (deporte / moda / juguetes)</option>
+                    <option value="0.08">8% (electrónica / hogar / brico)</option>
+                    <option value="0.10">10% (tipo máximo)</option>
+                  </select>
+                </label>
+
+                <div class="field field-action">
+                  <button class="btn btn-primary" type="submit" id="compareBtn">Comparar tiendas en Ceuta</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loader -->
+        <div class="loading-box hidden" id="loadingBox">
+          <div class="spinner"></div>
+          <p id="loadingText">Analizando imagen y comprobando envíos a Ceuta…</p>
+        </div>
+
+        <!-- Resultados -->
+        <section class="results-section hidden" id="resultsSection">
+          <div class="winner-card" id="winnerCard"></div>
+
+          <div class="toolbar">
+            <div class="toolbar-meta">
+              <strong id="resultsTitle">Comparativa para tu producto</strong>
+              <span id="resultsCount"></span>
+            </div>
+
+            <div class="toolbar-controls">
+              <div class="segmented" role="tablist" aria-label="Ordenar ofertas">
+                <button class="seg-btn active" data-sort="balanced" type="button">Mejor equilibrio</button>
+                <button class="seg-btn" data-sort="price" type="button">Más barato</button>
+                <button class="seg-btn" data-sort="postsale" type="button">Mejor postventa</button>
+              </div>
+
+              <label class="toggle">
+                <input type="checkbox" id="onlyCeutaToggle" />
+                <span>Solo envían a Ceuta</span>
+              </label>
+            </div>
+          </div>
+
+          <p class="disclaimer" id="priceDisclaimer"></p>
+
+          <div class="offers-grid" id="offersGrid"></div>
+
+          <div class="external-verify">
+            <span>Verificar precio exacto en vivo:</span>
+            <a id="googleShoppingLink" target="_blank" rel="noopener noreferrer">Google Shopping ↗</a>
+            <a id="googleLensLink" href="https://lens.google.com/" target="_blank" rel="noopener noreferrer">Google Lens ↗</a>
+          </div>
+        </section>
+      </section>
+
+      <!-- VISTA 2: DIRECTORIO DE TIENDAS Y ENVÍOS A CEUTA -->
+      <section class="view" id="viewStores">
+        <div class="hero hero-compact">
+          <p class="eyebrow">Guía rápida de compras</p>
+          <h1>Qué tiendas envían a Ceuta (y cuáles no)</h1>
+          <p class="hero-sub">
+            Consulta de un vistazo qué grandes tiendas descuentan el IVA, si requieren pago de IPSI/DUA en destino
+            y qué nota tienen en fiabilidad postventa.
+          </p>
+        </div>
+
+        <div class="stores-filter-bar">
+          <input id="storeSearchInput" type="search" placeholder="Filtrar tienda (ej: Amazon, MediaMarkt, Decathlon…)" />
+          <div class="segmented" id="storeFilterGroup">
+            <button class="seg-btn active" data-filter="all" type="button">Todas</button>
+            <button class="seg-btn" data-filter="yes" type="button">Envío directo</button>
+            <button class="seg-btn" data-filter="conditional" type="button">Condiciones</button>
+            <button class="seg-btn" data-filter="no" type="button">No envían</button>
+          </div>
+        </div>
+
+        <div class="directory-grid" id="directoryGrid"></div>
+
+        <div class="forwarding-box" id="forwardingBox">
+          <h2>Alternativa para tiendas que no envían a Ceuta</h2>
+          <p>
+            Si una tienda como MediaMarkt, Leroy Merlin, Miravia o Fnac no acepta tu código postal de Ceuta,
+            muchos residentes usan un servicio puente con dirección en la península:
+          </p>
+          <div class="forwarding-list" id="forwardingList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL: CÁMARA EN VIVO -->
+    <div class="modal-backdrop hidden" id="cameraModal" role="dialog" aria-modal="true" aria-label="Cámara">
+      <div class="modal modal-camera">
+        <div class="modal-header">
+          <h2>Fotografiar producto</h2>
+          <button class="modal-close" id="closeCameraBtn" type="button" aria-label="Cerrar">×</button>
+        </div>
+        <div class="camera-stage">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <div class="camera-frame" aria-hidden="true"></div>
+          <canvas id="cameraCanvas" hidden></canvas>
+        </div>
+        <div class="camera-footer">
+          <button class="btn btn-secondary" id="nativeCamFallbackBtn" type="button">Usar app cámara</button>
+          <button class="shutter-btn" id="shutterBtn" type="button" aria-label="Hacer foto"></button>
+          <button class="btn btn-secondary" id="flipCameraBtn" type="button">Girar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: DETALLE DE OFERTA / POSTVENTA -->
+    <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-label="Detalle de tienda">
+      <div class="modal modal-detail">
+        <div class="modal-header">
+          <h2 id="detailTitle">Detalle de la tienda</h2>
+          <button class="modal-close" id="closeDetailBtn" type="button" aria-label="Cerrar">×</button>
+        </div>
+        <div class="modal-body" id="detailBody"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: AJUSTES IA -->
+    <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-label="Ajustes">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>Reconocimiento visual con IA</h2>
+          <button class="modal-close" id="closeSettingsBtn" type="button" aria-label="Cerrar">×</button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-intro" id="settingsServerStatus"></p>
+          <form id="settingsForm" class="form-stack">
+            <label class="field">
+              <span>Clave API de Google Gemini (opcional)</span>
+              <input id="geminiKeyInput" type="password" placeholder="AIza..." autocomplete="off" />
+              <small>Se guarda solo en tu navegador y se usa únicamente para identificar la foto que subas.</small>
+            </label>
+
+            <label class="field">
+              <span>Modelo</span>
+              <select id="geminiModelSelect">
+                <option value="gemini-2.5-flash">gemini-2.5-flash (rápido y recomendado)</option>
+                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro (máxima precisión)</option>
+              </select>
+            </label>
+
+            <div class="modal-actions">
+              <button class="btn btn-secondary" id="clearKeyBtn" type="button">Borrar clave local</button>
+              <button class="btn btn-primary" type="submit">Guardar ajustes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>FotoPrecio Ceuta · Herramienta orientativa de compra inteligente</span>
+        <span>Verifica siempre el importe final de IPSI, DUA y stock en el checkout antes de pagar.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

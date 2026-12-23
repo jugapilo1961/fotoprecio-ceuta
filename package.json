@@ -1,0 +1,14 @@
+{
+  "name": "fotoprecio-ceuta",
+  "version": "1.0.0",
+  "description": "Buscador visual de productos con comparador de precio real, fiabilidad postventa y verificación de envío a Ceuta.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true
+}
