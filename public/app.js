@@ -828,8 +828,14 @@ async function runComparison() {
 function renderComparison(data) {
   els.resultsSection.classList.remove('hidden');
   els.resultsTitle.textContent = data.productName;
-  els.resultsCount.textContent = `${data.summary.shippingToCeutaCount} de ${data.summary.totalStores} tiendas envían o pueden enviar a Ceuta · IPSI ${data.ipsiRatePercent}%`;
-  els.priceDisclaimer.textContent = data.priceDisclaimer;
+  const hiddenNote =
+    data.filteredByCategoryCount > 0
+      ? ` · ${data.filteredByCategoryCount} tiendas descartadas por no vender ${data.categoryLabel.toLowerCase()}`
+      : '';
+  els.resultsCount.textContent = `${data.summary.shippingToCeutaCount} de ${data.summary.totalStores} tiendas relevantes envían a Ceuta · IPSI ${data.ipsiRatePercent}%${hiddenNote}`;
+  els.priceDisclaimer.textContent = data.exclusiveNotice
+    ? `🏷️ ${data.exclusiveNotice}`
+    : data.priceDisclaimer;
   els.googleShoppingLink.href = `https://www.google.es/search?tbm=shop&q=${encodeURIComponent(data.productName)}`;
 
   const rec = data.summary.recommendedStore;
