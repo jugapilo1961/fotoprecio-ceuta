@@ -136,7 +136,11 @@ function getLocalApiKey() {
   return localStorage.getItem(STORAGE_KEY_API) || '';
 }
 function getLocalModel() {
-  return localStorage.getItem(STORAGE_KEY_MODEL) || 'gemini-2.5-flash';
+  const saved = localStorage.getItem(STORAGE_KEY_MODEL);
+  if (!saved || saved === 'gemini-2.5-flash' || saved === 'gemini-2.0-flash') {
+    return 'gemini-3.5-flash-lite';
+  }
+  return saved;
 }
 function getLocalSerpKey() {
   return localStorage.getItem(STORAGE_KEY_SERP) || '';
@@ -659,7 +663,7 @@ async function handleImageFile(file) {
     ]);
 
     state.currentImageDataUrl = dataUrl;
-    state.currentFilename = file.name || 'foto-camara.jpg';
+    state.currentFilename = file.name || '';
     state.currentBarcode = barcode;
 
     showPreviewImage(dataUrl);
@@ -748,6 +752,10 @@ function applyAnalysis(analysis, visionError) {
 
   if (visionError) {
     els.visionErrorAlert.textContent = `Aviso visión IA: ${visionError}. Puedes editar el producto manualmente abajo.`;
+    els.visionErrorAlert.classList.remove('hidden');
+  } else if (analysis.mode === 'local_manual') {
+    els.visionErrorAlert.innerHTML =
+      '<strong>Reconocimiento automático de foto desactivado:</strong> todavía no hay ninguna clave <code>GEMINI_API_KEY</code> configurada en Ajustes ni en Render. Escribe el producto manualmente abajo o añádela para que detecte la foto automáticamente.';
     els.visionErrorAlert.classList.remove('hidden');
   } else {
     els.visionErrorAlert.classList.add('hidden');
@@ -1101,7 +1109,7 @@ function captureFromCamera() {
   canvas.toBlob(
     (blob) => {
       closeCameraModal();
-      if (blob) handleImageFile(new File([blob], 'foto-camara.jpg', { type: 'image/jpeg' }));
+      if (blob) handleImageFile(new File([blob], 'captura.jpg', { type: 'image/jpeg' }));
     },
     'image/jpeg',
     0.88

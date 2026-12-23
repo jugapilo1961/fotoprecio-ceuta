@@ -152,7 +152,7 @@ const server = http.createServer(async (req, res) => {
         version: '2.0.0',
         hasServerGeminiKey: Boolean(process.env.GEMINI_API_KEY),
         hasServerSerpApiKey: Boolean(process.env.SERPAPI_KEY),
-        geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+        geminiModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
         categories: CATEGORY_LABELS,
         ipsiRates: IPSI_RATES,
         samples: SAMPLE_PRODUCTS,
@@ -188,7 +188,7 @@ const server = http.createServer(async (req, res) => {
       const userApiKey = String(body.geminiApiKey || '').trim();
       const apiKey = userApiKey || process.env.GEMINI_API_KEY || '';
       const serpApiKey = String(body.serpApiKey || '').trim() || process.env.SERPAPI_KEY || '';
-      const model = String(body.geminiModel || process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
+      const model = String(body.geminiModel || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
 
       let analysis;
       let visionError = null;
