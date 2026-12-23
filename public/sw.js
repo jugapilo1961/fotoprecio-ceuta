@@ -1,5 +1,5 @@
-const CACHE_NAME = 'fotoprecio-ceuta-v1';
-const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/manifest.json', '/icon.svg'];
+const CACHE_NAME = 'fotoprecio-ceuta-v2';
+const SHELL = ['/', '/index.html', '/styles.css?v=2', '/app.js?v=2', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
